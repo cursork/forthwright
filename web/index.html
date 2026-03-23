@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>forthwright</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div id="left">
+            <div id="editor-pane">
+                <div class="toolbar">
+                    <span class="pane-title">Editor</span>
+                    <span class="toolbar-hint" id="keyhint"></span>
+                    <button id="btn-eval">Eval All</button>
+                </div>
+                <div id="editor-container"></div>
+            </div>
+            <div id="divider"></div>
+            <div id="repl-pane">
+                <div class="toolbar">
+                    <span class="pane-title">REPL</span>
+                    <span class="toolbar-hint">Tab complete · Ctrl+R search</span>
+                    <button id="btn-interrupt" title="Send SIGINT">Stop</button>
+                    <button id="btn-restart" title="Restart gforth">Restart</button>
+                </div>
+                <div id="repl-output"></div>
+                <div id="repl-search-row" style="display:none">
+                    <span class="prompt" style="color:var(--blue)">search:</span>
+                    <input id="repl-search" type="text" autocomplete="off"
+                        spellcheck="false" placeholder="reverse search history...">
+                </div>
+                <div id="repl-input-row">
+                    <span class="prompt">&gt;</span>
+                    <input id="repl-input" type="text" autocomplete="off"
+                        spellcheck="false" autocorrect="off" autocapitalize="off"
+                        placeholder="Enter Forth expressions...">
+                </div>
+            </div>
+        </div>
+        <div id="right">
+            <div id="stack-pane">
+                <div class="toolbar">
+                    <span class="pane-title">Stack <span id="stack-depth"></span></span>
+                </div>
+                <div id="stack-items"></div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="bundle.js"></script>
+</body>
+</html>
